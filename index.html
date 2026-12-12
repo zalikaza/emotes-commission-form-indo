@@ -4,1501 +4,422 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>YCH Emotes Commission – by Ruikarou</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
-
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
 <style>
-  /* ─── CSS Variables ─────────────────────────────────── */
-  :root {
-    --bg:           #F9FBE7;
-    --card:         #DCEDC8;
-    --card-deep:    #C5E1A5;
-    --accent:       #9CCC65;
-    --accent-dark:  #7CB342;
-    --highlight:    #FFB300;
-    --highlight-lt: #FFE082;
-    --text:         #33691E;
-    --text-soft:    #558B2F;
-    --text-muted:   #8BC34A;
-    --white:        #FFFFFF;
-    --radius-xl:    28px;
-    --radius-pill:  999px;
-    --shadow-soft:  0 8px 32px rgba(104,159,56,.18);
-    --shadow-card:  0 4px 20px rgba(104,159,56,.12);
-    --glow:         0 0 0 6px rgba(156,204,101,.35), 0 0 24px rgba(156,204,101,.25);
-    --transition:   .22s cubic-bezier(.34,1.56,.64,1);
-    --warning:      #FF9800;
-  }
+:root{
+  --pink:#ff66c4; --lime:#c1ff72; --white:#fff;
+  --ink:#2b2d36; --ink-soft:#5b5e6b;
+  --pink-lt:#ffe0f3; --lime-lt:#eaffc9;
+  --pix:'Silkscreen','Courier New',monospace;
+  --bub:'Baloo 2','Nunito',sans-serif;
+  --body:'Nunito',sans-serif;
+  --pop:.2s cubic-bezier(.34,1.56,.64,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--white);min-height:100vh;padding-bottom:110px;overflow-x:hidden;
+  background-image:radial-gradient(var(--lime) 2px,transparent 2.5px);background-size:26px 26px;background-attachment:fixed}
+.hide{display:none!important}
 
-  /* ─── Reset & Base ──────────────────────────────────── */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* pixel-burst & sparkle decor */
+.burst{position:absolute;top:0;left:0;width:200px;height:150px;pointer-events:none;
+  background:conic-gradient(from 200deg at 0 0,var(--pink) 0 8deg,transparent 8deg 20deg,var(--pink) 20deg 30deg,transparent 30deg 45deg,var(--pink) 45deg 52deg,transparent 52deg);
+  -webkit-mask:radial-gradient(circle at 0 0,#000 0 55%,transparent 56%);mask:radial-gradient(circle at 0 0,#000 0 55%,transparent 56%);
+  image-rendering:pixelated;opacity:.9}
+.spark{position:absolute;width:26px;height:26px;pointer-events:none;
+  background:var(--white);clip-path:polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%);
+  filter:drop-shadow(2px 2px 0 var(--pink))}
 
-  html { scroll-behavior: smooth; }
+.wrap{max-width:880px;margin:0 auto;padding:0 18px;position:relative}
 
-  body {
-    font-family: 'Nunito', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    padding-bottom: 120px; /* space for fixed bar */
-    overflow-x: hidden;
-  }
+/* banner */
+.banner{position:relative;max-width:880px;margin:18px auto 0;padding:0 18px}
+.banner-frame{border:5px solid var(--white);border-radius:30px;overflow:hidden;box-shadow:6px 6px 0 var(--pink);background:var(--lime);position:relative}
+.banner img{width:100%;height:auto;max-height:300px;object-fit:cover;display:block}
+.banner-ph{height:200px;display:flex;align-items:center;justify-content:center;font-family:var(--pix);font-weight:700;color:var(--ink);text-align:center;padding:10px}
 
-  /* subtle noise texture overlay */
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 0;
-  }
+/* pixel headings */
+.pix-title{font-family:var(--pix);font-weight:700;color:var(--pink);text-transform:uppercase;line-height:1;
+  text-shadow:3px 0 var(--white),-3px 0 var(--white),0 3px var(--white),0 -3px var(--white),3px 3px var(--white),-3px -3px var(--white),3px -3px var(--white),-3px 3px var(--white),5px 5px 0 var(--lime)}
+.hero{text-align:center;padding:30px 0 10px;position:relative}
+.hero .tag{display:inline-block;background:var(--white);padding:4px 14px;font-family:var(--pix);font-weight:700;font-size:clamp(.9rem,3.5vw,1.4rem);color:var(--pink);transform:rotate(-1.5deg);border-radius:6px}
+.hero h1{font-size:clamp(2.2rem,9vw,4.6rem);margin-top:4px}
+.by{font-family:var(--bub);font-weight:700;font-size:1.15rem;margin-top:12px;display:inline-block;background:var(--lime);padding:2px 18px;border-radius:999px;transform:rotate(1deg)}
+.sheet-link{display:inline-block;margin-top:14px;font-family:var(--bub);font-weight:700;font-size:1rem;color:var(--white);background:var(--pink);padding:8px 22px;border-radius:999px;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform var(--pop),box-shadow var(--pop)}
+.sheet-link:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:7px 7px 0 var(--ink)}
 
-  /* ─── Typography ────────────────────────────────────── */
-  h1, h2, .bubbly { font-family: 'Baloo 2', cursive; }
+/* disclaimer */
+.note{margin:22px 0 10px;background:var(--lime);border:4px solid var(--white);border-radius:26px;padding:16px 20px;box-shadow:5px 5px 0 var(--pink);font-family:var(--bub);font-weight:700;font-size:1rem;line-height:1.35;transform:rotate(-.6deg)}
+.note b{background:var(--pink);color:var(--white);padding:0 8px;border-radius:8px}
 
-  /* ─── Banner ────────────────────────────────────────── */
-  .banner {
-    width: 100%;
-    max-height: 280px;
-    overflow: hidden;
-    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
-    box-shadow: var(--shadow-soft);
-    position: relative;
-    z-index: 1;
-  }
-  .banner img {
-    width: 100%;
-    height: 280px;
-    object-fit: cover;
-    display: block;
-  }
-  /* placeholder shown when banner.png isn't found */
-  .banner-placeholder {
-    width: 100%;
-    height: 280px;
-    background: linear-gradient(135deg, var(--card-deep) 0%, var(--accent) 60%, var(--highlight-lt) 100%);
-    display: flex; align-items: center; justify-content: center;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .banner-placeholder span {
-    font-family: 'Baloo 2', cursive;
-    font-size: 1.3rem;
-    color: var(--white);
-    opacity: .75;
-  }
+/* section pill labels */
+.label{display:inline-block;font-family:var(--bub);font-weight:800;font-size:1.3rem;color:var(--white);background:var(--pink);padding:3px 22px 4px;border-radius:999px;margin:28px 0 14px;transform:rotate(-1.5deg);box-shadow:3px 3px 0 var(--ink)}
+.label.lime{background:var(--lime);color:var(--ink);transform:rotate(1deg)}
 
-  /* ─── Main Wrapper ──────────────────────────────────── */
-  .wrapper {
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 0 20px;
-    position: relative;
-    z-index: 1;
-  }
+/* white card with lime frame like the poster */
+.card{background:var(--white);border:5px solid var(--lime);border-radius:30px;padding:22px 24px;box-shadow:6px 6px 0 var(--pink)}
+.user-card{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:540px){.user-card{grid-template-columns:1fr}}
+.fg label{display:block;font-family:var(--bub);font-weight:700;font-size:.95rem;margin-bottom:6px}
+.fg input,.fg select{appearance:none;width:100%;border:3px solid var(--ink);border-radius:18px;padding:11px 16px;font:700 1rem var(--body);color:var(--ink);background:var(--lime-lt);outline:none;transition:box-shadow var(--pop),background .2s}
+.fg input:focus,.fg select:focus{background:var(--white);box-shadow:4px 4px 0 var(--pink)}
+.fg select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%232b2d36' d='M2 5h12l-6 7z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;cursor:pointer}
 
-  /* ─── DISCLAIMER ALERT ──────────────────────────────── */
-  .disclaimer-alert {
-    background: linear-gradient(135deg, #FFF3E0 0%, #FFECB3 100%);
-    border: 2.5px solid var(--warning);
-    border-radius: var(--radius-xl);
-    padding: 16px 20px;
-    margin: 24px 0 28px;
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    box-shadow: 0 4px 16px rgba(255,152,0,.2);
-  }
-  .disclaimer-alert svg {
-    color: var(--warning);
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-  .disclaimer-text {
-    font-size: .95rem;
-    line-height: 1.5;
-    color: #E65100;
-    font-weight: 600;
-  }
-  .disclaimer-text strong {
-    color: #D84315;
-    font-weight: 800;
-  }
+/* buttons */
+.btn{font-family:var(--bub);font-weight:800;font-size:1rem;border:3px solid var(--ink);border-radius:999px;padding:9px 20px;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;gap:6px;box-shadow:4px 4px 0 var(--ink);transition:transform var(--pop),box-shadow var(--pop),background .2s;white-space:nowrap}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn-lime{background:var(--lime)} .btn-pink{background:var(--pink);color:var(--white)} .btn-white{background:var(--white)}
+.btn:disabled{background:#e6e6ea;color:#9a9ca8;border-color:#b9bbc6;box-shadow:4px 4px 0 #b9bbc6;cursor:not-allowed}
+.gal-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.gal-head .label{margin-bottom:10px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
 
-  /* ─── Title Section ─────────────────────────────────── */
-  .title-section {
-    text-align: center;
-    padding: 36px 16px 20px;
-  }
-  .title-section h1 {
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    font-weight: 800;
-    color: var(--text);
-    line-height: 1.1;
-    letter-spacing: -.5px;
-  }
-  .title-section h1 span.leaf {
-    color: var(--accent-dark);
-  }
-  .title-by {
-    font-family: 'Baloo 2', cursive;
-    font-size: 1.1rem;
-    color: var(--text-soft);
-    margin-top: 4px;
-    font-weight: 600;
-  }
-  .sheet-link {
-    display: inline-block;
-    margin-top: 12px;
-    font-size: .9rem;
-    font-weight: 700;
-    color: var(--white);
-    background: var(--highlight);
-    padding: 6px 18px;
-    border-radius: var(--radius-pill);
-    text-decoration: none;
-    box-shadow: 0 4px 12px rgba(255,179,0,.3);
-    transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
-  }
-  .sheet-link:hover {
-    background: #FFA000;
-    transform: translateY(-2px) scale(1.04);
-    box-shadow: 0 8px 20px rgba(255,160,0,.4);
-  }
+/* emote grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:6px 0 10px}
+.tile{aspect-ratio:1;background:var(--white);border:4px solid var(--lime);border-radius:24px;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;transition:transform var(--pop),box-shadow var(--pop),border-color .2s,background .2s;box-shadow:3px 3px 0 var(--lime)}
+.tile:hover{transform:translateY(-3px) rotate(-1deg)}
+.tile img{width:84%;height:84%;object-fit:contain;transition:transform var(--pop)}
+.tile.sel{border-color:var(--pink);background:var(--pink-lt);box-shadow:5px 5px 0 var(--pink);transform:rotate(1.5deg)}
+.tile.sel img{transform:scale(1.1)}
+.num{position:absolute;top:6px;left:8px;font-family:var(--pix);font-weight:700;font-size:.62rem;background:var(--lime);padding:2px 6px;border-radius:8px;z-index:2}
+.tile.sel .num{background:var(--pink);color:var(--white)}
+.chk{position:absolute;top:5px;right:5px;width:24px;height:24px;border-radius:50%;background:var(--pink);border:3px solid var(--white);display:flex;align-items:center;justify-content:center;transform:scale(0);transition:transform var(--pop);z-index:2}
+.chk svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tile.sel .chk{transform:scale(1)}
+.tile.noimg{cursor:default;opacity:.65;border-style:dashed}
+.tile.noimg:hover{transform:none}
+.soon{font-family:var(--pix);font-size:.6rem;font-weight:700;text-align:center;white-space:pre;line-height:1.6;color:var(--ink-soft)}
 
-  /* ─── Section Label ─────────────────────────────────── */
-  .section-label {
-    font-family: 'Baloo 2', cursive;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .section-label .dot {
-    width: 10px; height: 10px;
-    background: var(--accent);
-    border-radius: 50%;
-    display: inline-block;
-  }
+/* license */
+.tog-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.tog{display:flex;align-items:center;gap:12px;cursor:pointer}
+.tog input{display:none}
+.track{width:60px;height:32px;background:var(--white);border:3px solid var(--ink);border-radius:999px;position:relative;transition:background .2s;flex-shrink:0}
+.thumb{position:absolute;top:3px;left:3px;width:20px;height:20px;background:var(--ink);border-radius:50%;transition:transform var(--pop)}
+.tog input:checked~.track{background:var(--pink)}
+.tog input:checked~.track .thumb{transform:translateX(28px);background:var(--white)}
+.tog input:focus-visible~.track{outline:3px solid var(--pink);outline-offset:3px}
+.tog-text{font-family:var(--bub);font-weight:800;font-size:1.1rem}
+.plus{font-family:var(--pix);font-weight:700;font-size:.8rem;background:var(--pink);color:var(--white);padding:4px 10px;border-radius:8px}
+.bubble{background:var(--lime);border:4px solid var(--white);border-radius:28px;padding:20px 24px;box-shadow:6px 6px 0 var(--pink);position:relative;transition:background .25s}
+.bubble::before{content:'';position:absolute;top:-18px;left:34px;width:30px;height:20px;background:inherit;clip-path:polygon(50% 0,0 100%,100% 100%)}
+.bubble.comm{background:var(--pink-lt);box-shadow:6px 6px 0 var(--lime)}
+.terms-t{font-family:var(--bub);font-weight:800;font-size:1.15rem;margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{font-family:var(--pix);font-size:.7rem;font-weight:700;background:var(--pink);color:var(--white);padding:3px 10px;border-radius:8px}
+.terms{list-style:none;display:flex;flex-direction:column;gap:7px}
+.terms li{font-weight:700;font-size:.95rem;line-height:1.4;display:flex;gap:9px}
+.terms li::before{content:'';flex:0 0 12px;height:12px;margin-top:5px;background:var(--pink);clip-path:polygon(33% 0,66% 0,66% 33%,100% 33%,100% 66%,66% 66%,66% 100%,33% 100%,33% 66%,0 66%,0 33%,33% 33%)}
 
-  /* ─── User Info Card ────────────────────────────────── */
-  .user-card {
-    background: var(--card);
-    border-radius: var(--radius-xl);
-    padding: 24px 28px;
-    margin: 8px 0 28px;
-    box-shadow: var(--shadow-card);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-  @media (max-width: 540px) {
-    .user-card { grid-template-columns: 1fr; }
-  }
+/* summary */
+.sum{border:5px solid var(--lime);border-radius:30px;background:var(--white);overflow:hidden;box-shadow:6px 6px 0 var(--pink)}
+.sr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 22px;border-bottom:3px dashed var(--lime);font-weight:700}
+.sr .v{font-family:var(--bub);font-weight:800;text-align:right}
+.hint{font-family:var(--body);font-size:.75rem;background:var(--pink);color:var(--white);padding:2px 10px;border-radius:999px;margin-left:6px;display:inline-block}
+.chip{font-family:var(--pix);font-size:.62rem;background:var(--pink);color:var(--white);padding:3px 7px;border-radius:6px;margin-left:6px}
+.sr.total{background:var(--pink);color:var(--white);border:none;padding:16px 22px;font-family:var(--bub);font-size:1.2rem}
+.sr.total .v{font-family:var(--pix);font-size:1.5rem}
 
-  .field-group label {
-    font-size: .8rem;
-    font-weight: 700;
-    color: var(--text-soft);
-    text-transform: uppercase;
-    letter-spacing: .04em;
-    white-space: normal;
-    line-height: 1.3;
-  }
+/* action bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--lime);border-top:5px solid var(--white);border-radius:28px 28px 0 0;padding:12px 22px calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 -5px 0 var(--pink)}
+.tot-l{font-family:var(--bub);font-weight:700;font-size:.8rem;line-height:1}
+.tot-a{font-family:var(--pix);font-weight:700;font-size:1.9rem;color:var(--ink);line-height:1.1}
+.cnt{font-family:var(--pix);font-size:.7rem;background:var(--ink);color:var(--white);padding:2px 8px;border-radius:8px}
+.btn:disabled .cnt{background:#b9bbc6}
 
-  .field-group input,
-  .field-group select {
-    appearance: none;
-    border: none;
-    outline: none;
-    background: var(--bg);
-    border-radius: 16px;
-    padding: 12px 16px;
-    font-family: 'Nunito', sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text);
-    box-shadow: 0 2px 8px rgba(104,159,56,.1);
-    transition: box-shadow var(--transition), transform var(--transition);
-    width: 100%;
-  }
-  .field-group input:focus,
-  .field-group select:focus {
-    box-shadow: 0 0 0 3px rgba(156,204,101,.4), 0 4px 16px rgba(104,159,56,.15);
-    transform: translateY(-1px);
-  }
-  .field-group select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23558B2F' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 14px center;
-    padding-right: 36px;
-    cursor: pointer;
-  }
+/* receipt view */
+.rv-head{text-align:center;padding:26px 0 6px}
+.rv-head h1{font-size:clamp(1.8rem,7vw,3.2rem)}
+.instr{margin:18px auto;max-width:560px;background:var(--pink);color:var(--white);border:4px solid var(--white);border-radius:26px;padding:14px 20px;text-align:center;font-family:var(--bub);font-weight:800;font-size:1.15rem;line-height:1.3;box-shadow:5px 5px 0 var(--ink);transform:rotate(-1deg)}
+.instr small{display:block;margin-top:6px;font-family:var(--body);font-weight:700;font-size:.82rem;opacity:.95}
+.rframe{max-width:560px;margin:22px auto;background:var(--white);border:5px solid var(--lime);border-radius:30px;padding:12px;box-shadow:7px 7px 0 var(--pink)}
+.rframe img{width:100%;height:auto;display:block;border-radius:20px;-webkit-touch-callout:default;user-select:auto}
+.rv-btns{display:flex;flex-direction:column;align-items:center;gap:14px;margin:10px 0 20px}
+.btn-big{font-size:1.3rem;padding:14px 34px}
 
-  /* ─── Emote Grid ────────────────────────────────────── */
-  .gallery-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-  .gallery-actions {
-    display: flex;
-    gap: 10px;
-  }
-
-  .btn-bubbly {
-    font-family: 'Baloo 2', cursive;
-    font-size: .95rem;
-    font-weight: 700;
-    border: none;
-    outline: none;
-    cursor: pointer;
-    border-radius: var(--radius-pill);
-    padding: 10px 20px;
-    transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    white-space: nowrap;
-  }
-  .btn-bubbly svg { flex-shrink: 0; }
-  .btn-pick {
-    background: var(--accent);
-    color: var(--white);
-    box-shadow: 0 4px 14px rgba(124,179,66,.35);
-  }
-  .btn-pick:hover {
-    background: var(--accent-dark);
-    transform: translateY(-3px) scale(1.06);
-    box-shadow: 0 8px 24px rgba(124,179,66,.45);
-  }
-  .btn-reset {
-    background: var(--highlight-lt);
-    color: var(--text);
-    box-shadow: 0 4px 14px rgba(255,179,0,.2);
-  }
-  .btn-reset:hover {
-    background: var(--highlight);
-    color: var(--white);
-    transform: translateY(-3px) scale(1.06);
-    box-shadow: 0 8px 24px rgba(255,160,0,.35);
-  }
-
-  /* ─── Order Summary ─────────────────────────────────── */
-  .order-summary { margin-bottom: 32px; }
-  .summary-table {
-    background: transparent;
-    border-radius: 20px;
-    border: 2px solid var(--card-deep);
-    overflow: hidden;
-  }
-  .summary-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 13px 20px;
-    gap: 12px;
-    border-bottom: 1px solid rgba(197,225,165,.5);
-  }
-  .summary-row:last-child { border-bottom: none; }
-  .sr-label {
-    font-size: .9rem;
-    font-weight: 600;
-    color: var(--text-soft);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .sr-value {
-    font-size: .9rem;
-    font-weight: 700;
-    color: var(--text);
-    text-align: right;
-    flex-shrink: 0;
-  }
-  .sr-hint {
-    font-size: .75rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    background: var(--card);
-    padding: 2px 9px;
-    border-radius: var(--radius-pill);
-  }
-  .sr-chip {
-    font-size: .72rem;
-    font-weight: 700;
-    background: var(--highlight);
-    color: var(--white);
-    padding: 2px 8px;
-    border-radius: var(--radius-pill);
-  }
-  .summary-row-commercial { background: rgba(255,248,225,.6); }
-  .summary-divider { height: 2px; background: var(--card-deep); }
-  .summary-row-total { background: var(--card); padding: 16px 20px; }
-  .sr-total {
-    font-family: 'Baloo 2', cursive;
-    font-size: 1.4rem;
-    font-weight: 800;
-    color: var(--accent-dark);
-  }
-
-  .emote-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-    gap: 12px;
-    margin-bottom: 28px;
-  }
-
-  /* Individual emote tile */
-  .emote-tile {
-    background: var(--card);
-    border-radius: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    position: relative;
-    transition: box-shadow var(--transition), background var(--transition);
-    box-shadow: var(--shadow-card);
-    user-select: none;
-    overflow: hidden;
-    aspect-ratio: 1;
-  }
-  .emote-tile::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at center, rgba(156,204,101,.55) 0%, transparent 75%);
-    opacity: 0;
-    transition: opacity .3s ease;
-    pointer-events: none;
-    border-radius: 20px;
-  }
-  .emote-tile:hover { box-shadow: var(--shadow-soft); background: var(--card-deep); }
-  .emote-tile.selected { background: var(--card-deep); box-shadow: var(--glow); }
-  .emote-tile.selected::before { opacity: 1; }
-
-  /* Number label on top-left */
-  .emote-num {
-    position: absolute;
-    top: 7px;
-    left: 9px;
-    font-family: 'Baloo 2', cursive;
-    font-size: .75rem;
-    font-weight: 800;
-    color: var(--text-soft);
-    background: rgba(255, 255, 255, 0.65);
-    padding: 1px 7px;
-    border-radius: var(--radius-pill);
-    z-index: 2;
-    pointer-events: none;
-    line-height: 1.2;
-    backdrop-filter: blur(2px);
-    transition: color .2s, background .2s;
-  }
-  .emote-tile.selected .emote-num {
-    color: var(--text);
-    background: rgba(255, 255, 255, 0.88);
-  }
-
-  /* The img fills the tile; scale happens inside overflow:hidden so box never moves */
-  .emote-tile img {
-    width: 85%;
-    height: 85%;
-    object-fit: contain;
-    transition: transform var(--transition);
-    position: relative;
-    z-index: 1;
-    display: block;
-  }
-  .emote-tile:not(.selected):hover img { transform: scale(1.06) rotate(-2deg); }
-  .emote-tile.selected img { transform: scale(1.15); }
-
-  /* "Coming Soon" label for missing emotes */
-  .emote-soon {
-    font-family: 'Baloo 2', cursive;
-    font-size: .72rem;
-    font-weight: 700;
-    color: var(--text-muted);
-    text-align: center;
-    white-space: pre;
-    line-height: 1.4;
-    position: relative;
-    z-index: 1;
-    pointer-events: none;
-  }
-  .emote-tile.no-img {
-    cursor: default;
-    opacity: .7;
-  }
-  .emote-tile.no-img:hover {
-    background: var(--card);
-    box-shadow: var(--shadow-card);
-  }
-
-  /* checkmark bubble */
-  .emote-check {
-    position: absolute;
-    top: 7px; right: 7px;
-    width: 20px; height: 20px;
-    background: var(--accent);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    opacity: 0;
-    transform: scale(0) rotate(-30deg);
-    transition: opacity .2s, transform var(--transition);
-    z-index: 2;
-    box-shadow: 0 2px 8px rgba(124,179,66,.4);
-  }
-  .emote-check svg { width: 11px; height: 11px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-  .emote-tile.selected .emote-check {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-
-  /* ─── Licensing Section ─────────────────────────────── */
-  .license-section {
-    margin-bottom: 32px;
-  }
-
-  .license-toggle-row {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 18px;
-  }
-
-  /* custom toggle switch */
-  .toggle-wrap {
-    display: flex; align-items: center; gap: 12px; cursor: pointer;
-  }
-  .toggle-wrap input[type="checkbox"] { display: none; }
-  .toggle-track {
-    width: 52px; height: 28px;
-    background: var(--card-deep);
-    border-radius: var(--radius-pill);
-    position: relative;
-    transition: background .25s;
-    flex-shrink: 0;
-    box-shadow: inset 0 2px 6px rgba(104,159,56,.15);
-  }
-  .toggle-thumb {
-    position: absolute;
-    top: 4px; left: 4px;
-    width: 20px; height: 20px;
-    background: var(--white);
-    border-radius: 50%;
-    box-shadow: 0 2px 6px rgba(0,0,0,.15);
-    transition: transform .25s cubic-bezier(.34,1.56,.64,1);
-  }
-  input[type="checkbox"]:checked ~ .toggle-track { background: var(--accent); }
-  input[type="checkbox"]:checked ~ .toggle-track .toggle-thumb {
-    transform: translateX(24px);
-  }
-  .toggle-label-text {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 700;
-    font-size: 1rem;
-    color: var(--text);
-  }
-  .commercial-tag {
-    font-size: .8rem;
-    font-weight: 700;
-    background: var(--highlight);
-    color: var(--white);
-    padding: 3px 10px;
-    border-radius: var(--radius-pill);
-    box-shadow: 0 2px 8px rgba(255,179,0,.3);
-  }
-
-  /* Speech Bubble */
-  .speech-bubble {
-    position: relative;
-    background: var(--card);
-    border-radius: var(--radius-xl);
-    padding: 20px 24px;
-    box-shadow: var(--shadow-card);
-    transition: background .3s;
-  }
-  .speech-bubble::before {
-    content: '';
-    position: absolute;
-    top: -14px; left: 36px;
-    width: 26px; height: 16px;
-    background: var(--card);
-    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-    transition: background .3s;
-  }
-  .speech-bubble.commercial {
-    background: #FFF8E1;
-  }
-  .speech-bubble.commercial::before {
-    background: #FFF8E1;
-  }
-
-  .terms-title {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 800;
-    font-size: 1.05rem;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .terms-title .badge {
-    font-size: .75rem;
-    padding: 2px 10px;
-    border-radius: var(--radius-pill);
-    font-weight: 700;
-  }
-  .badge-personal { background: var(--card-deep); color: var(--text); }
-  .badge-commercial { background: var(--highlight); color: var(--white); }
-
-  .terms-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-  .terms-list li {
-    font-size: .9rem;
-    font-weight: 600;
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    color: var(--text-soft);
-    line-height: 1.4;
-  }
-  .terms-list li::before {
-    content: '';
-    width: 14px;
-    height: 14px;
-    flex-shrink: 0;
-    margin-top: 2px;
-    background-color: var(--accent);
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='7' r='3'/%3E%3Ccircle cx='7' cy='14' r='3'/%3E%3Ccircle cx='17' cy='14' r='3'/%3E%3Ccircle cx='12' cy='20' r='2.5'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='7' r='3'/%3E%3Ccircle cx='7' cy='14' r='3'/%3E%3Ccircle cx='17' cy='14' r='3'/%3E%3Ccircle cx='12' cy='20' r='2.5'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E");
-    -webkit-mask-size: contain;
-    mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    display: inline-block;
-  }
-
-  /* ─── Pricing Note ──────────────────────────────────── */
-  .pricing-note {
-    background: var(--card-deep);
-    border-radius: 20px;
-    padding: 16px 20px;
-    margin-bottom: 32px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    box-shadow: var(--shadow-card);
-  }
-  .pricing-note strong {
-    font-family: 'Baloo 2', cursive;
-    font-size: 1rem;
-    color: var(--text);
-  }
-  .price-chip {
-    background: var(--white);
-    border-radius: var(--radius-pill);
-    padding: 5px 14px;
-    font-weight: 700;
-    font-size: .9rem;
-    color: var(--text);
-    box-shadow: 0 2px 8px rgba(104,159,56,.12);
-  }
-
-  /* ─── Fixed Bottom Bar ──────────────────────────────── */
-  .action-bar {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 14px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    background: rgba(197,225,165,.85);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-    box-shadow: 0 -4px 24px rgba(104,159,56,.2);
-  }
-
-  .total-display {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.1;
-  }
-  .total-label {
-    font-size: .75rem;
-    font-weight: 700;
-    color: var(--text-soft);
-    text-transform: uppercase;
-    letter-spacing: .08em;
-  }
-  .total-amount {
-    font-family: 'Baloo 2', cursive;
-    font-size: 2rem;
-    font-weight: 800;
-    color: var(--text);
-    transition: color .3s;
-  }
-
-  .btn-checkout {
-    font-family: 'Baloo 2', cursive;
-    font-size: 1.1rem;
-    font-weight: 800;
-    border: none;
-    outline: none;
-    cursor: pointer;
-    border-radius: var(--radius-pill);
-    padding: 14px 36px;
-    background: var(--accent);
-    color: var(--white);
-    box-shadow: 0 6px 20px rgba(124,179,66,.45);
-    transition: transform var(--transition), box-shadow var(--transition), background var(--transition), opacity .25s;
-    letter-spacing: .02em;
-    position: relative;
-    overflow: hidden;
-  }
-  .btn-checkout::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.25) 50%, transparent 70%);
-    transform: translateX(-100%);
-    transition: transform .5s ease;
-  }
-  .btn-checkout:not(:disabled):hover::after {
-    transform: translateX(100%);
-  }
-  .btn-checkout:not(:disabled):hover {
-    background: var(--accent-dark);
-    transform: translateY(-3px) scale(1.04);
-    box-shadow: 0 12px 32px rgba(124,179,66,.55);
-  }
-  .btn-checkout:disabled {
-    background: var(--card-deep);
-    color: var(--text-muted);
-    box-shadow: none;
-    cursor: not-allowed;
-    opacity: .7;
-    transform: none;
-  }
-
-  .count-badge {
-    display: inline-block;
-    background: rgba(255,255,255,.3);
-    border-radius: var(--radius-pill);
-    padding: 1px 8px;
-    font-size: .85rem;
-    margin-left: 4px;
-  }
-  .btn-checkout:disabled .count-badge {
-    background: rgba(104,159,56,.15);
-  }
-
-  /* ─── Subtle floating emojis decoration ─────────────── */
-  .deco {
-    position: fixed;
-    pointer-events: none;
-    z-index: 0;
-    animation: floatDeco 8s ease-in-out infinite;
-    line-height: 1;
-  }
-
-  @keyframes floatDeco {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50%       { transform: translateY(-18px) rotate(8deg); }
-  }
-
-  /* ─── Off-screen Receipt (for html2canvas) ──────────── */
-  #receipt-canvas-target {
-    position: fixed;
-    left: -9999px;
-    top: 0;
-    width: 600px;
-    background: #F9FBE7;
-    padding: 40px;
-    font-family: 'Nunito', sans-serif;
-    color: #33691E;
-    border-radius: 32px;
-  }
-
-  .receipt-header {
-    text-align: center;
-    margin-bottom: 24px;
-  }
-  .receipt-header h2 {
-    font-family: 'Baloo 2', cursive;
-    font-size: 1.8rem;
-    font-weight: 800;
-    color: #33691E;
-    margin-bottom: 2px;
-  }
-  .receipt-header p {
-    color: #558B2F;
-    font-size: .95rem;
-    font-weight: 600;
-  }
-  .receipt-divider {
-    border: none;
-    border-top: 3px dashed #C5E1A5;
-    margin: 18px 0;
-  }
-  .receipt-info {
-    background: #DCEDC8;
-    border-radius: 18px;
-    padding: 16px 20px;
-    margin-bottom: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .receipt-info-row {
-    display: flex;
-    gap: 8px;
-    font-size: .9rem;
-  }
-  .receipt-info-row .ri-label {
-    font-weight: 700;
-    color: #558B2F;
-    min-width: 90px;
-  }
-  .receipt-info-row .ri-value {
-    font-weight: 600;
-    color: #33691E;
-  }
-  .receipt-emotes-label {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 700;
-    font-size: 1rem;
-    color: #33691E;
-    margin-bottom: 12px;
-  }
-  .receipt-emotes-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-  .receipt-emote-thumb {
-    width: 72px;
-    height: 72px;
-    background: #DCEDC8;
-    border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-  .receipt-emote-thumb img {
-    width: 60px;
-    height: 60px;
-    object-fit: contain;
-  }
-  .receipt-emote-thumb span {
-    font-family: 'Baloo 2', cursive;
-    font-size: .7rem;
-    font-weight: 700;
-    color: #558B2F;
-    position: absolute;
-    bottom: 3px;
-    right: 5px;
-  }
-  .receipt-total-box {
-    background: #9CCC65;
-    border-radius: 18px;
-    padding: 16px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .receipt-total-box .rtb-label {
-    font-family: 'Baloo 2', cursive;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #fff;
-  }
-  .receipt-total-box .rtb-amount {
-    font-family: 'Baloo 2', cursive;
-    font-size: 2rem;
-    font-weight: 800;
-    color: #fff;
-  }
-  .receipt-footer {
-    text-align: center;
-    margin-top: 18px;
-    font-size: .8rem;
-    color: #8BC34A;
-    font-weight: 600;
-  }
-
-  /* ─── Bounce-in for newly selected tiles (img only, not tile box) ─── */
-  @keyframes imgPop {
-    0%   { transform: scale(.8); }
-    65%  { transform: scale(1.24); }
-    100% { transform: scale(1.18); }
-  }
-  .emote-tile.pop img { animation: imgPop .35s cubic-bezier(.34,1.56,.64,1) forwards; }
-
-  /* ─── Toast notification ────────────────────────────── */
-  .toast {
-    position: fixed;
-    bottom: 100px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--text);
-    color: var(--white);
-    font-family: 'Baloo 2', cursive;
-    font-size: .95rem;
-    font-weight: 700;
-    padding: 12px 24px;
-    border-radius: var(--radius-pill);
-    box-shadow: var(--shadow-soft);
-    opacity: 0;
-    transition: opacity .3s, transform .3s;
-    z-index: 200;
-    pointer-events: none;
-    white-space: nowrap;
-  }
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--ink);color:var(--white);font-family:var(--bub);font-weight:700;padding:10px 22px;border-radius:999px;border:3px solid var(--lime);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 
-<span class="deco" style="top:10%;left:3%;">
-  <svg width="36" height="36" viewBox="0 0 24 24" fill="var(--accent)" opacity="0.18"><path d="M12 2C9.5 2 7 4 7 7c0 1.5.6 2.8 1.5 3.8C7.6 12 7 13.4 7 15c0 3 2.5 5 5 5s5-2 5-5c0-1.6-.6-3-1.5-4.2C16.4 9.8 17 8.5 17 7c0-3-2.5-5-5-5z"/></svg>
-</span>
-<span class="deco" style="top:30%;right:2%;">
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="var(--card-deep)" opacity="0.35"><path d="M12 22s-8-5.5-8-12a8 8 0 0 1 16 0c0 6.5-8 12-8 12z"/></svg>
-</span>
-<span class="deco" style="top:60%;left:1%;">
-  <svg width="44" height="44" viewBox="0 0 24 24" fill="var(--accent)" opacity="0.13"><circle cx="12" cy="7" r="3"/><circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/><circle cx="12" cy="17" r="3"/><circle cx="12" cy="12" r="2"/></svg>
-</span>
-<span class="deco" style="top:75%;right:3%;">
-  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent-dark)" stroke-width="1.5" opacity="0.2"><path d="M12 22V12m0 0C12 7 7 4 3 6m9 6c0-5 5-8 9-6"/></svg>
-</span>
-<span class="deco" style="top:88%;left:6%;">
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--highlight)" opacity="0.2"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
-</span>
-
-<div class="banner" id="banner-wrap">
-  <img id="banner-img"
-       src="banner.png"
-       alt="Ruikarou – YCH Emotes Commission Banner"
-       onerror="this.style.display='none'; document.getElementById('banner-placeholder').style.display='flex';"
-  />
-  <div class="banner-placeholder" id="banner-placeholder" style="display:none;">
-    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-    <span>Taruh Banner Disini</span>
-    <span style="font-size:.85rem;opacity:.6;">Letakkan banner.png di sebelah index.html</span>
-  </div>
-</div>
-
-<div class="wrapper">
-  <div class="disclaimer-alert">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
-      <circle cx="12" cy="12" r="10"/>
-      <line x1="12" y1="8" x2="12" y2="12"/>
-      <line x1="12" y1="16" x2="12.01" y2="16"/>
-    </svg>
-    <div class="disclaimer-text">
-      <strong>⚠️ Ini cuma emote picker & receipt generator!</strong> Bukan form order. Setelah dapat receipt, <strong>kirim receipt ke DM/roomchat</strong> buat konfirmasi. <strong>1 receipt = 1 karakter. Buka di chrome kalau receiptnya ga keluar</strong>.
+<!-- ============ VIEW 1: FORM ============ -->
+<div id="view-form">
+  <div class="banner">
+    <div class="banner-frame">
+      <img id="banner-img" src="banner.png" alt="Ruikarou – YCH Emotes Commission Banner"
+        onerror="this.remove();document.getElementById('banner-ph').classList.remove('hide')" />
+      <div class="banner-ph hide" id="banner-ph">Taruh banner.png di sebelah index.html</div>
     </div>
   </div>
 
-  <div class="title-section">
-    <h1>YCH <span class="leaf">Emotes</span> Commission</h1>
-    <p class="title-by"> by Ruikarou </p>
-    <a class="sheet-link" href="#" target="_blank">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-      sebelum beli, baca commission sheet dulu ya :D
-    </a>
-  </div>
-
-  <p class="section-label"><span class="dot"></span> Info</p>
-  <div class="user-card">
-    <div class="field-group">
-      <label for="user-name">Nama / Username kamu</label>
-      <input type="text" id="user-name" placeholder="contoh: @ruikarou" autocomplete="off" />
+  <div class="wrap">
+    <div class="note">
+      <b>Ini cuma emote picker &amp; receipt generator!</b> Bukan form order. Setelah dapat receipt, kirim receipt ke DM/roomchat buat konfirmasi. <b>1 receipt = 1 karakter.</b>
     </div>
-    <div class="field-group">
-      <label for="user-platform">Kamu chat aku dimana?</label>
-      <select id="user-platform">
-        <option value="" disabled selected>Pilih platform yang kamu pake…</option>
-        <option value="Instagram">Instagram</option>
-        <option value="Twitter / X">Twitter / X</option>
-        <option value="Facebook">Facebook</option>
-        <option value="TikTok">TikTok</option>
-        <option value="Discord">Discord</option>
-        <option value="Lainnya">Lainnya</option>
-      </select>
+
+    <div class="hero">
+      <span class="burst"></span>
+      <span class="tag">YCH</span>
+      <h1 class="pix-title">Emotes<br>Commission</h1>
+      <p class="by">by Ruikarou</p><br>
+      <a class="sheet-link" href="#" target="_blank" rel="noopener">sebelum beli, baca commission sheet dulu ya :D</a>
     </div>
-  </div>
 
-  <div class="gallery-header">
-    <p class="section-label" style="margin-bottom:0;"><span class="dot"></span> Pilih Emote</p>
-    <div class="gallery-actions">
-      <button class="btn-bubbly btn-pick" id="btn-pick-all">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="6" r="3.5"/><circle cx="6" cy="14" r="3.5"/><circle cx="18" cy="14" r="3.5"/><circle cx="12" cy="20.5" r="3"/><circle cx="12" cy="12" r="2"/></svg>
-        Pilih Semua
-      </button>
-      <button class="btn-bubbly btn-reset" id="btn-reset">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-        Reset
-      </button>
+    <p class="label">Info</p>
+    <div class="card user-card">
+      <div class="fg">
+        <label for="user-name">Nama / Username kamu</label>
+        <input type="text" id="user-name" placeholder="contoh: @ruikarou" autocomplete="off" />
+      </div>
+      <div class="fg">
+        <label for="user-platform">Kamu chat aku dimana?</label>
+        <select id="user-platform">
+          <option value="" disabled selected>Pilih platform yang kamu pake…</option>
+          <option>Instagram</option><option>Twitter / X</option><option>Facebook</option>
+          <option>TikTok</option><option>Discord</option><option>Lainnya</option>
+        </select>
+      </div>
     </div>
-  </div>
 
-  <div class="emote-grid" id="emote-grid"></div>
+    <div class="gal-head">
+      <p class="label lime">Pilih Emote</p>
+      <div class="acts">
+        <button class="btn btn-pink" id="btn-all">Pilih Semua</button>
+        <button class="btn btn-white" id="btn-reset">Reset</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
 
-  <div class="license-section">
-    <p class="section-label"><span class="dot"></span> Lisensi</p>
-
-    <div class="license-toggle-row">
-      <label class="toggle-wrap" for="commercial-toggle">
-        <input type="checkbox" id="commercial-toggle" />
-        <div class="toggle-track"><div class="toggle-thumb"></div></div>
-        <span class="toggle-label-text">Lisensi Komersial</span>
+    <p class="label">Lisensi</p>
+    <div class="tog-row">
+      <label class="tog" for="comm-toggle">
+        <input type="checkbox" id="comm-toggle" />
+        <span class="track"><span class="thumb"></span></span>
+        <span class="tog-text">Lisensi Komersial</span>
       </label>
-      <span class="commercial-tag">+50%</span>
+      <span class="plus">+50%</span>
+    </div>
+    <div class="bubble" id="bubble">
+      <div class="terms-t"><span id="terms-title">Penggunaan Personal</span><span class="badge" id="badge">Personal</span></div>
+      <ul class="terms" id="terms"></ul>
     </div>
 
-    <div class="speech-bubble" id="terms-bubble">
-      <div class="terms-title">
-        Penggunaan Personal
-        <span class="badge badge-personal" id="terms-badge">Personal</span>
-      </div>
-      <ul class="terms-list" id="terms-list">
-      </ul>
-    </div>
-  </div>
-
-  <div class="order-summary" id="order-summary">
-    <p class="section-label" style="margin-bottom:14px;"><span class="dot"></span> Ringkasan Order</p>
-    <div class="summary-table">
-      <div class="summary-row" id="sr-emotes">
-        <span class="sr-label">Emote yang dipilih</span>
-        <span class="sr-value" id="sr-emotes-val">— <span class="sr-hint">min. 5 buat checkout</span></span>
-      </div>
-      <div class="summary-row" id="sr-base">
-        <span class="sr-label">Harga awal</span>
-        <span class="sr-value" id="sr-base-val">—</span>
-      </div>
-      <div class="summary-row summary-row-license" id="sr-license">
-        <span class="sr-label">Lisensi</span>
-        <span class="sr-value" id="sr-license-val">Personal</span>
-      </div>
-      <div class="summary-row summary-row-license summary-row-commercial" id="sr-commercial" style="display:none;">
-        <span class="sr-label">Biaya komersial <span class="sr-chip">+50%</span></span>
-        <span class="sr-value" id="sr-commercial-val">—</span>
-      </div>
-      <div class="summary-divider"></div>
-      <div class="summary-row summary-row-total">
-        <span class="sr-label">Total</span>
-        <span class="sr-value sr-total" id="sr-total-val">0k</span>
-      </div>
+    <p class="label lime">Ringkasan Order</p>
+    <div class="sum">
+      <div class="sr"><span>Emote yang dipilih</span><span class="v" id="s-emotes"></span></div>
+      <div class="sr"><span>Harga awal</span><span class="v" id="s-base">—</span></div>
+      <div class="sr"><span>Lisensi</span><span class="v" id="s-lic">Personal</span></div>
+      <div class="sr hide" id="s-comm-row"><span>Biaya komersial<span class="chip">+50%</span></span><span class="v" id="s-comm">—</span></div>
+      <div class="sr total"><span>Total</span><span class="v" id="s-total">0k</span></div>
     </div>
   </div>
 
+  <div class="bar">
+    <div>
+      <div class="tot-l">Total</div>
+      <div class="tot-a" id="bar-total">0k</div>
+    </div>
+    <button class="btn btn-pink" id="btn-checkout" disabled>Ambil Receipt <span class="cnt" id="cnt">0/36</span></button>
+  </div>
 </div>
 
-<div class="action-bar">
-  <div class="total-display">
-    <span class="total-label">Total</span>
-    <span class="total-amount" id="total-display">0k</span>
+<!-- ============ VIEW 2: RECEIPT ============ -->
+<div id="view-receipt" class="hide">
+  <div class="wrap">
+    <div class="rv-head">
+      <span class="spark" style="right:6%;top:34px"></span>
+      <h1 class="pix-title">Receipt<br>kamu jadi!</h1>
+    </div>
+    <div class="instr">
+      Screenshot / download receipt ini dan kirim ke roomchat ya!
+      <small>Receipt belum otomatis ke-download. Tekan "Download Gambar" di bawah, atau screenshot / tahan lama gambarnya kalau dibuka lewat browser Twitter.</small>
+    </div>
+    <div class="rframe"><img id="receipt-img" alt="Receipt order emote" /></div>
+    <div class="rv-btns">
+      <button class="btn btn-lime btn-big" id="btn-download">Download Gambar</button>
+      <button class="btn btn-white" id="btn-back">← Balik edit order</button>
+    </div>
   </div>
-  <button class="btn-checkout" id="btn-checkout" disabled>
-    Checkout <span class="count-badge" id="checkout-count">0/36</span>
-  </button>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const PRICE_PER_EMOTE       = 10;
-const MIN_EMOTES            = 5;
-const TOTAL_EMOTES          = 36;
-const COMMERCIAL_MULTIPLIER = 1.5;
-
-const EMOTES_PATH = '';
-const EMOTES_EXT  = '.png';
-
-const TERMS = {
-  personal: [
+const PRICE=10, MIN=5, TOTAL=36, MULT=1.5, PATH='', EXT='.png';
+const TERMS={
+  personal:[
     'Cuma buat penggunaan personal aja, bukan komersial',
     'Boleh pake di stream pribadi & sosmed',
     'Ga boleh jual lagi atau ngasilin uang lewat artworknya',
     'Jangan ngaku-ngaku kalau itu karya kamu sendiri',
     'Edit buat keperluan personal boleh asal izin dulu yaa',
-    'Kasih credit ke aku (@ruikarou) very appreciated! <3',
-  ],
-  commercial: [
+    'Kasih credit ke aku (@ruikarou) very appreciated! <3'],
+  commercial:[
     'Termasuk semua hak Penggunaan Personal',
     'Lebih aman',
     'Boleh dipake di stream yang dimonetisasi & akun bisnis',
     'Boleh dipake buat merch dan cetak komersial',
     'Credit ke Ruikarou tetep wajib',
     'Lisensi cuma berlaku buat satu pengguna/channel doang',
-    'Ga boleh sub-licensing atau jual lagi ya artworknya',
-  ],
+    'Ga boleh sub-licensing atau jual lagi ya artworknya']
+};
+const $=id=>document.getElementById(id);
+const selected=new Set(); let isComm=false, receiptURL='', receiptName='receipt.png';
+const grid=$('grid'), nameIn=$('user-name'), platSel=$('user-platform'), btnCo=$('btn-checkout');
+
+/* ---------- grid ---------- */
+for(let i=1;i<=TOTAL;i++){
+  const t=document.createElement('div'); t.className='tile'; t.dataset.i=i;
+  t.innerHTML=`<span class="num">#${i}</span><div class="chk"><svg viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,3"/></svg></div><img src="${PATH}${i}${EXT}" alt="Emote ${i}" loading="lazy">`;
+  t.querySelector('img').onerror=function(){
+    this.remove(); const s=document.createElement('span'); s.className='soon'; s.textContent='Coming\nSoon'; t.appendChild(s); t.classList.add('noimg');
+  };
+  t.onclick=()=>{ if(t.classList.contains('noimg'))return; selected.has(i)?selected.delete(i):selected.add(i); update(); };
+  grid.appendChild(t);
+}
+
+function total(){ const b=selected.size*PRICE; return isComm?Math.round(b*MULT):b; }
+
+function update(){
+  const n=selected.size, base=n*PRICE, tot=total(), fee=isComm?Math.round(base*(MULT-1)):0;
+  document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('sel',selected.has(+t.dataset.i)));
+  $('bar-total').textContent=tot+'k'; $('s-total').textContent=tot+'k';
+  $('cnt').textContent=n+'/'+TOTAL;
+  btnCo.disabled=!(nameIn.value.trim()&&n>=MIN);
+  const se=$('s-emotes');
+  if(!n){ se.innerHTML=`— <span class="hint">min. ${MIN} buat checkout</span>`; $('s-base').textContent='—'; }
+  else if(n<MIN){ se.innerHTML=`${n} emote <span class="hint">butuh ${MIN-n} lagi</span>`; $('s-base').textContent=`${n} × ${PRICE}k = ${base}k`; }
+  else { se.textContent=n+' emote'; $('s-base').textContent=`${n} × ${PRICE}k = ${base}k`; }
+  $('s-lic').textContent=isComm?'Komersial':'Personal';
+  $('s-comm-row').classList.toggle('hide',!isComm);
+  $('s-comm').textContent='+'+fee+'k';
+}
+
+function renderTerms(){
+  $('bubble').classList.toggle('comm',isComm);
+  $('badge').textContent=isComm?'Komersial':'Personal';
+  $('terms-title').textContent=isComm?'Penggunaan Komersial':'Penggunaan Personal';
+  $('terms').innerHTML=TERMS[isComm?'commercial':'personal'].map(t=>`<li>${t}</li>`).join('');
+}
+
+$('btn-all').onclick=()=>{ document.querySelectorAll('.tile:not(.noimg)').forEach(t=>selected.add(+t.dataset.i)); update(); toast('Semua emote dipilih!'); };
+$('btn-reset').onclick=()=>{ selected.clear(); update(); toast('Pilihan direset'); };
+nameIn.addEventListener('input',update);
+$('comm-toggle').onchange=e=>{ isComm=e.target.checked; renderTerms(); update(); };
+
+let tt; function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2800); }
+
+/* ---------- image loading ---------- */
+function loadImg(src){
+  const direct=()=>new Promise(res=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src=src; });
+  return fetch(src).then(r=>{ if(!r.ok) throw 0; return r.blob(); })
+    .then(b=>new Promise(res=>{ const u=URL.createObjectURL(b), im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src=u; }))
+    .catch(direct).then(im=>im||direct());
+}
+
+function rr(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.roundRect(x,y,w,h,r); }
+
+/* ---------- build receipt ---------- */
+btnCo.onclick=async()=>{
+  const name=nameIn.value.trim(), platform=platSel.value||'Ga disebutin', n=selected.size, tot=total();
+  const lic=isComm?'Komersial (+50%)':'Personal';
+  const now=new Date().toLocaleDateString('id-ID',{year:'numeric',month:'long',day:'numeric'});
+  const sel=[...selected].sort((a,b)=>a-b);
+  const orig=btnCo.innerHTML; btnCo.disabled=true; btnCo.textContent='Lagi bikin…';
+  try{
+    try{ await Promise.all(['700 22px Silkscreen','800 20px "Baloo 2"','700 13px Nunito'].map(f=>document.fonts.load(f))); await document.fonts.ready; }catch(e){}
+    const logo=await loadImg('logo.png')||await loadImg('logo.PNG');
+    const imgs=await Promise.all(sel.map(async i=>({i,img:await loadImg(`${PATH}${i}${EXT}`)})));
+
+    const W=600,PAD=40,INNER=W-PAD*2,COLS=5,GAP=10,TH=Math.floor((INNER-GAP*(COLS-1))/COLS);
+    const rows=Math.ceil(imgs.length/COLS), GH=rows*(TH+GAP)-GAP;
+    let lh=0,lw=0;
+    if(logo){ const s=Math.min(160/logo.naturalWidth,80/logo.naturalHeight,1); lw=logo.naturalWidth*s; lh=logo.naturalHeight*s; }
+    const HEAD=(lh?lh+14:0)+36+26+26, INFO=150;
+    const H=PAD+HEAD+INFO+24+30+GH+26+70+22+20+PAD;
+
+    const c=document.createElement('canvas'); c.width=W*2; c.height=H*2;
+    const x=c.getContext('2d'); x.scale(2,2);
+    const INK='#2b2d36',PINK='#ff66c4',LIME='#c1ff72';
+
+    x.fillStyle='#fff'; x.fillRect(0,0,W,H);
+    // lime frame
+    x.strokeStyle=LIME; x.lineWidth=10; rr(x,5,5,W-10,H-10,30); x.stroke();
+    // pixel dots in corner
+    x.fillStyle=PINK; for(let r=0;r<4;r++)for(let k=0;k<4-r;k++) x.fillRect(22+k*8,22+r*8,5,5);
+
+    let y=PAD; x.textAlign='center';
+    if(logo){ x.drawImage(logo,W/2-lw/2,y,lw,lh); y+=lh+14; }
+    x.font='700 24px Silkscreen, monospace';
+    x.lineWidth=7; x.strokeStyle=LIME; x.lineJoin='round'; x.strokeText('EMOTES COMMISSION',W/2,y+26);
+    x.fillStyle=PINK; x.fillText('EMOTES COMMISSION',W/2,y+26); y+=36;
+    x.fillStyle=INK; x.font='800 14px "Baloo 2", sans-serif'; x.fillText('by Ruikarou — Receipt Order',W/2,y+14); y+=26;
+    x.setLineDash([8,6]); x.strokeStyle=PINK; x.lineWidth=3; x.beginPath(); x.moveTo(PAD,y+6); x.lineTo(W-PAD,y+6); x.stroke(); x.setLineDash([]); y+=20;
+
+    // info panel
+    x.fillStyle=LIME; rr(x,PAD,y,INNER,INFO,20); x.fill();
+    x.strokeStyle=INK; x.lineWidth=3; rr(x,PAD,y,INNER,INFO,20); x.stroke();
+    const info=[['Nama',name],['Platform',platform],['Tanggal',now],['Lisensi',lic],['Jumlah',`${n} emote × ${PRICE}k /emote`]];
+    let iy=y+30; x.textAlign='left';
+    for(const [l,v] of info){
+      x.font='800 13px Nunito, sans-serif'; x.fillStyle='#5b5e6b'; x.fillText(l,PAD+20,iy);
+      x.font='800 14px Nunito, sans-serif'; x.fillStyle=INK; x.fillText(v,PAD+112,iy); iy+=26;
+    }
+    y+=INFO+24;
+
+    // emotes
+    x.fillStyle='#fff'; const lab='Emote yang Dipilih'; x.font='800 18px "Baloo 2", sans-serif';
+    const lw2=x.measureText(lab).width+32; x.fillStyle=PINK; rr(x,PAD,y,lw2,28,14); x.fill();
+    x.fillStyle='#fff'; x.fillText(lab,PAD+16,y+21); y+=40;
+    imgs.forEach(({i,img},k)=>{
+      const tx=PAD+(k%COLS)*(TH+GAP), ty=y+Math.floor(k/COLS)*(TH+GAP);
+      x.fillStyle='#eaffc9'; rr(x,tx,ty,TH,TH,14); x.fill();
+      x.strokeStyle=LIME; x.lineWidth=3; rr(x,tx,ty,TH,TH,14); x.stroke();
+      if(img){ x.drawImage(img,tx+6,ty+6,TH-12,TH-12); }
+      else { x.fillStyle=INK; x.font='700 12px Silkscreen, monospace'; x.textAlign='center'; x.fillText('#'+i,tx+TH/2,ty+TH/2+4); x.textAlign='left'; }
+      x.fillStyle=PINK; x.font='700 9px Silkscreen, monospace'; x.textAlign='right'; x.fillText('#'+i,tx+TH-5,ty+TH-5); x.textAlign='left';
+    });
+    y+=GH+26;
+
+    // total
+    x.fillStyle=PINK; rr(x,PAD,y,INNER,70,22); x.fill();
+    x.strokeStyle=INK; x.lineWidth=3; rr(x,PAD,y,INNER,70,22); x.stroke();
+    x.fillStyle='#fff'; x.textAlign='left'; x.font='800 20px "Baloo 2", sans-serif'; x.fillText('Total',PAD+24,y+43);
+    x.textAlign='right'; x.font='700 30px Silkscreen, monospace'; x.fillText(tot+'k',W-PAD-24,y+46); y+=70+22;
+
+    x.textAlign='center'; x.fillStyle=INK; x.font='800 11px Nunito, sans-serif';
+    x.fillText('Makasih banyakkk!  •  WAJIB kirim file ini di roomchat, 1 receipt utk 1 karakter.',W/2,y+10);
+
+    receiptURL=c.toDataURL('image/png');
+    receiptName=`ruikarou-receipt-${name.replace(/\W+/g,'_')}.png`;
+    $('receipt-img').src=receiptURL;
+    show('receipt');
+  }catch(err){
+    console.error(err); toast('Gabisa bikin receipt. Coba buka di Chrome ya.');
+  }finally{
+    btnCo.innerHTML=orig; update();
+  }
 };
 
-let selected   = new Set();
-let isCommercial = false;
-
-const grid          = document.getElementById('emote-grid');
-const btnPickAll    = document.getElementById('btn-pick-all');
-const btnReset      = document.getElementById('btn-reset');
-const btnCheckout   = document.getElementById('btn-checkout');
-const totalDisplay  = document.getElementById('total-display');
-const checkoutCount = document.getElementById('checkout-count');
-const nameInput     = document.getElementById('user-name');
-const platformSel   = document.getElementById('user-platform');
-const commToggle    = document.getElementById('commercial-toggle');
-const termsBubble   = document.getElementById('terms-bubble');
-const termsBadge    = document.getElementById('terms-badge');
-const termsList     = document.getElementById('terms-list');
-const toast         = document.getElementById('toast');
-
-function buildGrid() {
-  grid.innerHTML = '';
-  for (let i = 1; i <= TOTAL_EMOTES; i++) {
-    const tile = document.createElement('div');
-    tile.className = 'emote-tile';
-    tile.dataset.index = i;
-    tile.dataset.tile  = i;
-
-    tile.innerHTML = `
-      <span class="emote-num">#${i}</span>
-      <div class="emote-check">
-        <svg viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,3"/></svg>
-      </div>
-      <img src="${EMOTES_PATH}${i}${EMOTES_EXT}"
-           alt="Emote ${i}"
-           loading="lazy"
-           data-index="${i}"
-      />
-    `;
-
-    const imgEl = tile.querySelector('img');
-    imgEl.onerror = function() {
-      this.remove();
-      const soon = document.createElement('span');
-      soon.className = 'emote-soon';
-      soon.textContent = 'Coming\nSoon';
-      tile.appendChild(soon);
-      tile.style.cursor = 'default';
-      tile.classList.add('no-img');
-    };
-
-    tile.addEventListener('click', () => {
-      if (tile.classList.contains('no-img')) return;
-      toggleTile(tile, i);
-    });
-    grid.appendChild(tile);
-  }
+/* ---------- view switch & download ---------- */
+function show(v){
+  $('view-form').classList.toggle('hide',v!=='form');
+  $('view-receipt').classList.toggle('hide',v!=='receipt');
+  window.scrollTo({top:0,behavior:'instant'});
 }
+$('btn-back').onclick=()=>show('form');
+$('btn-download').onclick=()=>{
+  if(!receiptURL) return;
+  const a=document.createElement('a'); a.href=receiptURL; a.download=receiptName;
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('Kalau ga ke-download, screenshot aja ya!');
+};
 
-function toggleTile(tile, index) {
-  if (selected.has(index)) {
-    selected.delete(index);
-    tile.classList.remove('selected', 'pop');
-  } else {
-    selected.add(index);
-    tile.classList.remove('pop');
-    void tile.offsetWidth;
-    tile.classList.add('selected', 'pop');
-  }
-  updateUI();
-}
-
-function updateUI() {
-  const count = selected.size;
-  const name  = nameInput.value.trim();
-  const base  = count * PRICE_PER_EMOTE;
-  const total = calculateTotal();
-  const canCheckout = name.length > 0 && count >= MIN_EMOTES;
-
-  document.querySelectorAll('.emote-tile').forEach(tile => {
-    const i = parseInt(tile.dataset.index);
-    if (selected.has(i)) tile.classList.add('selected');
-    else tile.classList.remove('selected', 'pop');
-  });
-
-  totalDisplay.textContent = `${total}k`;
-  totalDisplay.style.color = total > 0 ? 'var(--accent-dark)' : 'var(--text)';
-
-  const countBadge = document.getElementById('checkout-count');
-  if (countBadge) countBadge.textContent = `${count}/${TOTAL_EMOTES}`;
-  btnCheckout.disabled = !canCheckout;
-
-  const srEmotesVal   = document.getElementById('sr-emotes-val');
-  const srBaseVal     = document.getElementById('sr-base-val');
-  const srLicenseVal  = document.getElementById('sr-license-val');
-  const srCommercial  = document.getElementById('sr-commercial');
-  const srCommercialVal = document.getElementById('sr-commercial-val');
-  const srTotalVal    = document.getElementById('sr-total-val');
-  const commercialFee = isCommercial ? Math.round(base * (COMMERCIAL_MULTIPLIER - 1)) : 0;
-
-  if (count === 0) {
-    srEmotesVal.innerHTML = `— <span class="sr-hint">min. ${MIN_EMOTES} buat checkout</span>`;
-    srBaseVal.textContent = '—';
-  } else if (count < MIN_EMOTES) {
-    srEmotesVal.innerHTML = `${count} emote <span class="sr-hint">butuh ${MIN_EMOTES - count} lagi</span>`;
-    srBaseVal.textContent = `${count} × ${PRICE_PER_EMOTE}k = ${base}k`;
-  } else {
-    srEmotesVal.textContent = `${count} emote`;
-    srBaseVal.textContent = `${count} × ${PRICE_PER_EMOTE}k = ${base}k`;
-  }
-
-  srLicenseVal.textContent = isCommercial ? 'Komersial' : 'Personal';
-  if (isCommercial) {
-    srCommercial.style.display = 'flex';
-    srCommercialVal.textContent = `+${commercialFee}k`;
-  } else {
-    srCommercial.style.display = 'none';
-  }
-  srTotalVal.textContent = `${total}k`;
-}
-
-function calculateTotal() {
-  const base = selected.size * PRICE_PER_EMOTE;
-  return isCommercial ? Math.round(base * COMMERCIAL_MULTIPLIER) : base;
-}
-
-btnPickAll.addEventListener('click', () => {
-  for (let i = 1; i <= TOTAL_EMOTES; i++) selected.add(i);
-  updateUI();
-  showToast('Semua 36 emote dipilih!');
-});
-
-btnReset.addEventListener('click', () => {
-  selected.clear();
-  updateUI();
-  showToast('Pilihan direset');
-});
-
-nameInput.addEventListener('input', updateUI);
-
-commToggle.addEventListener('change', () => {
-  isCommercial = commToggle.checked;
-  renderTerms();
-  updateUI();
-});
-
-function renderTerms() {
-  const key = isCommercial ? 'commercial' : 'personal';
-  termsBubble.classList.toggle('commercial', isCommercial);
-  termsBadge.textContent  = isCommercial ? 'Komersial' : 'Personal';
-  termsBadge.className    = `badge ${isCommercial ? 'badge-commercial' : 'badge-personal'}`;
-  document.querySelector('.terms-title').firstChild.textContent = isCommercial ? 'Penggunaan Komersial ' : 'Penggunaan Personal ';
-
-  termsList.innerHTML = TERMS[key]
-    .map(t => `<li>${t}</li>`)
-    .join('');
-}
-
-const imageCache = new Map();
-
-function xhrBlob(src) {
-  return new Promise(resolve => {
-    const xhr = new XMLHttpRequest();
-    xhr.open('GET', src, true);
-    xhr.responseType = 'blob';
-    xhr.onload = () => {
-      if ((xhr.status === 200 || xhr.status === 0) && xhr.response && xhr.response.size > 0) {
-        resolve(xhr.response);
-      } else {
-        resolve(null);
-      }
-    };
-    xhr.onerror = () => resolve(null);
-    xhr.ontimeout = () => resolve(null);
-    xhr.timeout = 3000;
-    xhr.send();
-  });
-}
-
-async function srcToDataURL(src) {
-  if (imageCache.has(src)) return imageCache.get(src);
-  
-  const variants = [src];
-  if (src.endsWith('.png')) variants.push(src.slice(0,-4) + '.PNG');
-  if (src.endsWith('.PNG')) variants.push(src.slice(0,-4) + '.png');
-
-  for (const s of variants) {
-    const blob = await xhrBlob(s);
-    if (!blob) continue;
-    const blobURL = URL.createObjectURL(blob);
-    const dataURL = await new Promise(res => {
-      const img = new Image();
-      img.onload = () => {
-        const oc = document.createElement('canvas');
-        oc.width = img.naturalWidth || 256;
-        oc.height = img.naturalHeight || 256;
-        oc.getContext('2d').drawImage(img, 0, 0);
-        URL.revokeObjectURL(blobURL);
-        res(oc.toDataURL('image/png'));
-      };
-      img.onerror = () => { URL.revokeObjectURL(blobURL); res(null); };
-      img.src = blobURL;
-    });
-    if (dataURL) {
-      imageCache.set(src, dataURL);
-      return dataURL;
-    }
-  }
-  return null;
-}
-
-async function dataURLtoImg(dataURL) {
-  return new Promise((res, rej) => {
-    if (!dataURL) return rej();
-    const img = new Image();
-    img.onload = () => res(img);
-    img.onerror = () => rej();
-    img.src = dataURL;
-  });
-}
-
-function rRect(ctx, x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, r);
-}
-
-async function preloadImages() {
-  const jobs = [];
-  for (let i = 1; i <= TOTAL_EMOTES; i++) {
-    jobs.push(srcToDataURL(`${EMOTES_PATH}${i}${EMOTES_EXT}`));
-  }
-  jobs.push(srcToDataURL('logo.png'));
-  jobs.push(srcToDataURL('logo.PNG'));
-  await Promise.all(jobs);
-}
-
-btnCheckout.addEventListener('click', async () => {
-  const name       = nameInput.value.trim();
-  const platform   = platformSel.value || 'Ga disebutin';
-  const count      = selected.size;
-  const total      = calculateTotal();
-  const licenseTag = isCommercial ? 'Komersial (+50%)' : 'Personal';
-  const now        = new Date().toLocaleDateString('id-ID', { year:'numeric', month:'long', day:'numeric' });
-  const sortedSel  = [...selected].sort((a,b)=>a-b);
-
-  btnCheckout.textContent = 'Lagi bikin…';
-  btnCheckout.disabled = true;
-
-  try { await document.fonts.ready; } catch(e) {}
-
-  try {
-    const logoDataURL = imageCache.get('logo.png') || imageCache.get('logo.PNG') || null;
-    let logoImg = null;
-    if (logoDataURL) {
-      try { logoImg = await dataURLtoImg(logoDataURL); } catch(e) {}
-    }
-
-    const emoteImgEls = await Promise.all(sortedSel.map(async i => {
-      const dataURL = imageCache.get(`${EMOTES_PATH}${i}${EMOTES_EXT}`) || null;
-      if (!dataURL) return { img: null, ok: false, index: i };
-      try {
-        const img = await dataURLtoImg(dataURL);
-        return { img, ok: true, index: i };
-      } catch(e) {
-        return { img: null, ok: false, index: i };
-      }
-    }));
-
-    const W      = 600;
-    const PAD    = 44;
-    const INNER  = W - PAD * 2;
-    const COLS   = 5;
-    const GAP    = 10;
-    const THUMB  = Math.floor((INNER - GAP * (COLS - 1)) / COLS);
-    const tRows  = Math.ceil(emoteImgEls.length / COLS);
-    const THUMB_H = tRows * (THUMB + GAP);
-
-    const LOGO_H  = logoImg ? 80 : 56;
-    const H = PAD
-      + LOGO_H + 16
-      + 30 + 22
-      + 22 + 3 + 20
-      + 148
-      + 22
-      + 22 + 12
-      + THUMB_H
-      + 22
-      + 64
-      + 20
-      + 22
-      + PAD;
-
-    const canvas = document.createElement('canvas');
-    canvas.width  = W * 2;
-    canvas.height = H * 2;
-    const ctx = canvas.getContext('2d');
-    ctx.scale(2, 2);
-
-    ctx.fillStyle = '#F9FBE7';
-    rRect(ctx, 0, 0, W, H, 28); ctx.fill();
-
-    let y = PAD;
-    ctx.textAlign = 'center';
-
-    if (logoImg) {
-      const maxW = 160, maxH = 80;
-      const iw = logoImg.naturalWidth || 160;
-      const ih = logoImg.naturalHeight || 80;
-      const scale = Math.min(maxW / iw, maxH / ih, 1);
-      const lw = iw * scale, lh = ih * scale;
-      ctx.drawImage(logoImg, W/2 - lw/2, y, lw, lh);
-      y += lh + 16;
-    } else {
-      ctx.fillStyle = '#C5E1A5';
-      rRect(ctx, W/2 - 52, y, 104, 44, 12); ctx.fill();
-      ctx.fillStyle = '#558B2F';
-      ctx.font = 'bold 12px sans-serif';
-      ctx.fillText('logo.png', W/2, y + 27);
-      y += 56;
-    }
-
-    ctx.fillStyle = '#33691E';
-    ctx.font = 'bold 22px "Baloo 2", cursive';
-    ctx.fillText('Emotes Commission', W/2, y + 22);
-    y += 30;
-
-    ctx.fillStyle = '#558B2F';
-    ctx.font = '600 13px "Nunito", sans-serif';
-    ctx.fillText('by Ruikarou — Receipt Order', W/2, y + 14);
-    y += 22;
-
-    y += 14;
-    ctx.setLineDash([8, 6]);
-    ctx.strokeStyle = '#C5E1A5';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.moveTo(PAD, y); ctx.lineTo(W - PAD, y); ctx.stroke();
-    ctx.setLineDash([]);
-    y += 20;
-
-    const INFO_H = 148;
-    ctx.fillStyle = '#DCEDC8';
-    rRect(ctx, PAD, y, INNER, INFO_H, 16); ctx.fill();
-
-    const rows = [
-      ['Nama',     name],
-      ['Platform', platform],
-      ['Tanggal',  now],
-      ['Lisensi',  licenseTag],
-      ['Jumlah',   `${count} emote × ${PRICE_PER_EMOTE}k /emote`],
-    ];
-    let iy = y + 26;
-    for (const [label, val] of rows) {
-      ctx.textAlign = 'left';
-      ctx.font = 'bold 13px "Nunito", sans-serif';
-      ctx.fillStyle = '#558B2F';
-      ctx.fillText(label, PAD + 18, iy);
-      ctx.font = '700 13px "Nunito", sans-serif';
-      ctx.fillStyle = '#33691E';
-      ctx.fillText(val, PAD + 110, iy);
-      iy += 24;
-    }
-    y += INFO_H + 22;
-
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#33691E';
-    ctx.font = 'bold 14px "Baloo 2", cursive';
-    ctx.fillText('Emote yang Dipilih:', PAD, y + 14);
-    y += 22 + 12;
-
-    for (let idx = 0; idx < emoteImgEls.length; idx++) {
-      const col = idx % COLS;
-      const row = Math.floor(idx / COLS);
-      const tx = PAD + col * (THUMB + GAP);
-      const ty = y + row * (THUMB + GAP);
-
-      ctx.fillStyle = '#DCEDC8';
-      rRect(ctx, tx, ty, THUMB, THUMB, 12); ctx.fill();
-
-      const { img, ok, index } = emoteImgEls[idx];
-      if (ok && img) {
-        ctx.save();
-        rRect(ctx, tx, ty, THUMB, THUMB, 12);
-        ctx.clip();
-        const m = 5;
-        ctx.drawImage(img, tx + m, ty + m, THUMB - m*2, THUMB - m*2);
-        ctx.restore();
-      } else {
-        ctx.fillStyle = '#8BC34A';
-        ctx.font = 'bold 11px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(`#${index}`, tx + THUMB/2, ty + THUMB/2 + 4);
-      }
-    }
-    y += THUMB_H + 22;
-
-    ctx.fillStyle = '#9CCC65';
-    rRect(ctx, PAD, y, INNER, 64, 16); ctx.fill();
-    ctx.fillStyle = '#FFFFFF';
-    ctx.textAlign = 'left';
-    ctx.font = 'bold 15px "Baloo 2", cursive';
-    ctx.fillText('Total', PAD + 20, y + 38);
-    ctx.textAlign = 'right';
-    ctx.font = 'bold 26px "Baloo 2", cursive';
-    ctx.fillText(`${total}k`, W - PAD - 20, y + 42);
-    y += 64 + 20;
-
-    ctx.fillStyle = '#8BC34A';
-    ctx.font = '600 11px "Nunito", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Makasih banyakkk!  •  WAJIB kirim file ini di roomchat, 1 receipt utk 1 karakter.', W/2, y + 12);
-
-    const link = document.createElement('a');
-    link.download = `ruikarou-receipt-${name.replace(/\W+/g,'_')}.png`;
-    link.href = canvas.toDataURL('image/png');
-    link.click();
-    showToast('Bukti order udah didownload!');
-
-  } catch (err) {
-    console.error('Receipt error:', err);
-    showToast('Gabisa bikin bukti order.');
-  } finally {
-    btnCheckout.innerHTML = `Checkout <span class="count-badge" id="checkout-count">${selected.size}/${TOTAL_EMOTES}</span>`;
-    updateUI();
-  }
-});
-
-let toastTimer;
-function showToast(msg) {
-  toast.textContent = msg;
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
-}
-
-buildGrid();
-renderTerms();
-updateUI();
-preloadImages();
+renderTerms(); update();
 </script>
 </body>
 </html>
